@@ -80,6 +80,7 @@ OpenSpec maintains `.opencode/skills` and `.agents/skills` per tool target. Dupl
 | `acceptance-test-authoring` | `.agents/skills/` | Runner, extraction, linting, and step definitions for `spec-as-source`. |
 | `test-driven-development` | `.agents/skills/` | Red-green-refactor discipline, loaded by `senior-dev`. |
 | `retro` | `.agents/skills/` | Post-change retrospective. Suggests improvements to the agent environment. Enabled on archive in `openspec/config.yaml`. |
+| `sync-upstream-skills` | `.agents/skills/` | Syncs mapped skills from upstream GitHub repos defined in `sources.yaml` with dry-run previews and protected-skill guards. |
 | `openspec-git-discipline` | `.agents/skills/` | Proposals reach `main` before apply; implementation merges before archive. |
 | `adversarial-authoring` | `.opencode/skills/` | Author and reviewer agents in sequence to reduce single-model bias. |
 | `openspec-*` lifecycle | both skill directories | new, propose, continue, explore, apply, verify, sync, update, archive, bulk-apply, bulk-archive. |

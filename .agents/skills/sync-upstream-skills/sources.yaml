@@ -1,0 +1,125 @@
+# Upstream skill sync manifest for sync-upstream-skills.
+# Each skill belongs to exactly one upstream source so two repos never conflict.
+
+protected:
+  - openspec-update-change
+  - sync-upstream-skills
+
+sources:
+  - id: intent-driven-template
+    repo: https://github.com/intent-driven-dev/intent-driven-template.git
+    branch: main
+    discover_dir: .agents/skills
+    skills:
+      - name: acceptance-test-authoring
+        from: .agents/skills/acceptance-test-authoring
+        to:
+          - .agents/skills/acceptance-test-authoring
+      - name: adversarial-authoring
+        from: .agents/skills/adversarial-authoring
+        to:
+          - .opencode/skills/adversarial-authoring
+      - name: architectural-decision-records
+        from: .agents/skills/architectural-decision-records
+        to:
+          - .agents/skills/architectural-decision-records
+      - name: c4-diagrams
+        from: .agents/skills/c4-diagrams
+        to:
+          - .agents/skills/c4-diagrams
+      - name: gherkin-authoring
+        from: .agents/skills/gherkin-authoring
+        to:
+          - .agents/skills/gherkin-authoring
+      - name: glossary
+        from: .agents/skills/glossary
+        to:
+          - .agents/skills/glossary
+      - name: openspec-apply-change
+        from: .agents/skills/openspec-apply-change
+        to:
+          - .agents/skills/openspec-apply-change
+          - .opencode/skills/openspec-apply-change
+      - name: openspec-archive-change
+        from: .agents/skills/openspec-archive-change
+        to:
+          - .agents/skills/openspec-archive-change
+          - .opencode/skills/openspec-archive-change
+      - name: openspec-bulk-apply-change
+        from: .agents/skills/openspec-bulk-apply-change
+        to:
+          - .agents/skills/openspec-bulk-apply-change
+          - .opencode/skills/openspec-bulk-apply-change
+      - name: openspec-bulk-archive-change
+        from: .agents/skills/openspec-bulk-archive-change
+        to:
+          - .agents/skills/openspec-bulk-archive-change
+          - .opencode/skills/openspec-bulk-archive-change
+      - name: openspec-continue-change
+        from: .agents/skills/openspec-continue-change
+        to:
+          - .agents/skills/openspec-continue-change
+          - .opencode/skills/openspec-continue-change
+      - name: openspec-explore
+        from: .agents/skills/openspec-explore
+        to:
+          - .agents/skills/openspec-explore
+          - .opencode/skills/openspec-explore
+      - name: openspec-git-discipline
+        from: .agents/skills/openspec-git-discipline
+        to:
+          - .agents/skills/openspec-git-discipline
+      - name: openspec-new-change
+        from: .agents/skills/openspec-new-change
+        to:
+          - .agents/skills/openspec-new-change
+          - .opencode/skills/openspec-new-change
+      - name: openspec-propose
+        from: .agents/skills/openspec-propose
+        to:
+          - .agents/skills/openspec-propose
+          - .opencode/skills/openspec-propose
+      - name: openspec-sync-specs
+        from: .agents/skills/openspec-sync-specs
+        to:
+          - .agents/skills/openspec-sync-specs
+          - .opencode/skills/openspec-sync-specs
+      - name: openspec-verify-change
+        from: .agents/skills/openspec-verify-change
+        to:
+          - .agents/skills/openspec-verify-change
+          - .opencode/skills/openspec-verify-change
+      - name: spec-as-source
+        from: .agents/skills/spec-as-source
+        to:
+          - .agents/skills/spec-as-source
+      - name: test-driven-development
+        from: .agents/skills/test-driven-development
+        to:
+          - .agents/skills/test-driven-development
+
+  - id: mattpocock-skills
+    repo: https://github.com/mattpocock/skills.git
+    branch: main
+    discover_dir: skills
+    skills:
+      - name: domain-modeling
+        from: skills/engineering/domain-modeling
+        to:
+          - .agents/skills/domain-modeling
+      - name: grill-me
+        from: skills/productivity/grill-me
+        to:
+          - .agents/skills/grill-me
+      - name: grill-with-docs
+        from: skills/engineering/grill-with-docs
+        to:
+          - .agents/skills/grill-with-docs
+      - name: grilling
+        from: skills/productivity/grilling
+        to:
+          - .agents/skills/grilling
+      - name: retro
+        from: skills/engineering/retro
+        to:
+          - .agents/skills/retro
