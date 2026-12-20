@@ -58,7 +58,7 @@ The `domain-modeling` skill creates these files lazily. A repository with no glo
 | `.opencode/agent/` | `senior-dev`, `senior-qa`, `adversarial-author`, `adversarial-reviewer`. |
 | `.opencode/commands/` | `/opsx-*` commands: new, propose, continue, explore, apply, verify, sync, update, archive, bulk-apply, bulk-archive. |
 | `.opencode/skills/` | OpenCode copies of the lifecycle and collaboration skills. |
-| `.agents/skills/` | Codex target copies plus the shared skills: grilling, domain modeling, glossary, ADRs, C4, TDD, acceptance tests, spec-as-source. |
+| `.agents/skills/` | Codex target copies plus the shared skills: grilling, domain modeling, glossary, ADRs, C4, TDD, acceptance tests, spec-as-source, retro. |
 | `.cursor/rules/openspec-schema.mdc` | Always-on Cursor rule for schema selection and skill resolution. |
 | `openspec/schemas/intent-driven/` | The `proposal -> specs -> design -> adr -> tasks` schema and templates. |
 
@@ -79,6 +79,7 @@ OpenSpec maintains `.opencode/skills` and `.agents/skills` per tool target. Dupl
 | `spec-as-source` | `.agents/skills/` | Opt-in executable specs; requires `stack:` in `openspec/config.yaml`. See below. |
 | `acceptance-test-authoring` | `.agents/skills/` | Runner, extraction, linting, and step definitions for `spec-as-source`. |
 | `test-driven-development` | `.agents/skills/` | Red-green-refactor discipline, loaded by `senior-dev`. |
+| `retro` | `.agents/skills/` | Post-change retrospective. Suggests improvements to the agent environment. Enabled on archive in `openspec/config.yaml`. |
 | `openspec-git-discipline` | `.agents/skills/` | Proposals reach `main` before apply; implementation merges before archive. |
 | `adversarial-authoring` | `.opencode/skills/` | Author and reviewer agents in sequence to reduce single-model bias. |
 | `openspec-*` lifecycle | both skill directories | new, propose, continue, explore, apply, verify, sync, update, archive, bulk-apply, bulk-archive. |

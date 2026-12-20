@@ -38,3 +38,4 @@ operations:
   archive:
     guidance:
       - Must run OpenSpec Sync before archiving
+      - Must run retro skill after archiving to suggest agent-environment improvements
