@@ -1,0 +1,910 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Intent-Driven Development — Stakeholder Briefing</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/reveal.js@4/dist/reveal.css"
+    />
+
+    <style>
+      :root {
+        --bg-light: #fafaf9;
+        --bg-dark: #0f172a;
+        --surface: #ffffff;
+        --surface-muted: #f1f5f9;
+        --surface-dark: #1e293b;
+        --ink-primary: #0f172a;
+        --ink-secondary: #334155;
+        --ink-muted: #475569;
+        --ink-light: #f8fafc;
+        --ink-light-muted: #e2e8f0;
+        --accent: #1d4ed8;
+        --accent-soft: #eff6ff;
+        --accent-light: #93c5fd;
+        --emerald: #047857;
+        --emerald-soft: #ecfdf5;
+        --border: #e2e8f0;
+        --border-dark: #334155;
+        --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+      }
+
+      .reveal-viewport {
+        background: var(--bg-light);
+      }
+
+      .reveal {
+        font-family: var(--font-sans);
+        color: var(--ink-primary);
+        font-size: 24px;
+        line-height: 1.45;
+        text-align: left;
+      }
+
+      .reveal .slides {
+        text-align: left;
+      }
+
+      .reveal .slides section {
+        height: 100%;
+        padding: 64px 80px;
+        box-sizing: border-box;
+        display: flex !important;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .reveal h1,
+      .reveal h2,
+      .reveal h3,
+      .reveal h4,
+      .reveal p,
+      .reveal ul,
+      .reveal ol {
+        margin: 0;
+        font-family: var(--font-sans);
+        text-transform: none;
+        letter-spacing: -0.02em;
+      }
+
+      .reveal h1 {
+        font-size: 64px;
+        font-weight: 700;
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+      }
+
+      .reveal h2 {
+        font-size: 42px;
+        font-weight: 700;
+        line-height: 1.15;
+        margin-bottom: 28px;
+      }
+
+      .reveal h3 {
+        font-size: 22px;
+        font-weight: 600;
+        line-height: 1.3;
+        margin-bottom: 10px;
+      }
+
+      .dark-slide {
+        background: var(--bg-dark);
+        color: var(--ink-light);
+      }
+
+      .dark-slide h1,
+      .dark-slide h2,
+      .dark-slide h3 {
+        color: var(--ink-light);
+      }
+
+      .dark-slide .lead {
+        color: var(--ink-light-muted);
+      }
+
+      .lead {
+        font-size: 24px;
+        line-height: 1.5;
+        color: var(--ink-secondary);
+        max-width: 880px;
+      }
+
+      .mono {
+        font-family: var(--font-mono);
+        font-size: 0.85em;
+        background: var(--surface-muted);
+        color: var(--ink-primary);
+        padding: 2px 8px;
+        border-radius: 5px;
+      }
+
+      .dark-slide .mono {
+        background: var(--surface-dark);
+        color: var(--ink-light);
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+        margin-top: 12px;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+        margin-top: 12px;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 28px;
+      }
+
+      .card-accent {
+        background: var(--surface);
+        border: 1px solid #cbd5e1;
+      }
+
+      .card-emerald {
+        background: var(--surface);
+        border: 1px solid #a7f3d0;
+      }
+
+      .dark-slide .card {
+        background: var(--surface-dark);
+        border: 1px solid var(--border-dark);
+      }
+
+      .quote-list {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        margin-top: 12px;
+        max-width: 960px;
+      }
+
+      .quote-item {
+        background: var(--accent-soft);
+        border: 1px solid #bfdbfe;
+        border-radius: 10px;
+        padding: 22px 28px;
+        font-size: 24px;
+        color: var(--ink-primary);
+        line-height: 1.4;
+      }
+
+      .dark-slide .quote-item {
+        background: var(--surface-dark);
+        border: 1px solid var(--accent-light);
+        color: var(--ink-light);
+      }
+
+      .pipeline {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 14px;
+        margin-top: 28px;
+      }
+
+      .stage {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 22px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .stage-num {
+        font-family: var(--font-mono);
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--accent);
+      }
+
+      .stage-title {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--ink-primary);
+      }
+
+      .stage-desc {
+        font-size: 16px;
+        color: var(--ink-secondary);
+        line-height: 1.45;
+      }
+
+      .stage.active {
+        background: var(--accent-soft);
+        border-color: var(--accent);
+      }
+
+      .metric-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin-top: 18px;
+      }
+
+      .metric-box {
+        background: var(--surface-muted);
+        border-radius: 8px;
+        padding: 16px 14px;
+      }
+
+      .dark-slide .metric-box {
+        background: var(--bg-dark);
+        border: 1px solid var(--border-dark);
+      }
+
+      .metric-val {
+        font-size: 36px;
+        font-weight: 700;
+        line-height: 1.1;
+        color: var(--accent);
+        letter-spacing: -0.03em;
+      }
+
+      .dark-slide .metric-val {
+        color: var(--accent-light);
+      }
+
+      .metric-label {
+        font-size: 14px;
+        color: var(--ink-secondary);
+        margin-top: 6px;
+      }
+
+      .dark-slide .metric-label {
+        color: var(--ink-light-muted);
+      }
+
+      .clean-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .clean-list li {
+        position: relative;
+        padding-left: 22px;
+        font-size: 20px;
+        color: var(--ink-secondary);
+        line-height: 1.45;
+      }
+
+      .clean-list li::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 11px;
+        width: 8px;
+        height: 8px;
+        border-radius: 2px;
+        background: var(--accent);
+      }
+
+      .clean-list li strong {
+        color: var(--ink-primary);
+        font-weight: 600;
+      }
+
+      .dark-slide .clean-list li {
+        color: var(--ink-light-muted);
+      }
+
+      .dark-slide .clean-list li strong {
+        color: var(--ink-light);
+      }
+
+      .dark-slide .clean-list li::before {
+        background: var(--accent-light);
+      }
+
+      .tag {
+        display: inline-block;
+        font-family: var(--font-mono);
+        font-size: 13px;
+        font-weight: 500;
+        padding: 4px 10px;
+        border-radius: 6px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        margin-bottom: 12px;
+      }
+
+      .tag-emerald {
+        background: var(--emerald-soft);
+        color: var(--emerald);
+      }
+
+      .footnote {
+        margin-top: 28px;
+        font-size: 15px;
+        color: var(--ink-muted);
+      }
+
+      .dark-slide .footnote {
+        color: var(--ink-light-muted);
+      }
+
+      .title-meta {
+        margin-top: 44px;
+        padding-top: 24px;
+        border-top: 1px solid var(--border-dark);
+        display: flex;
+        gap: 36px;
+        font-size: 16px;
+        color: var(--ink-light-muted);
+      }
+
+      .reveal .progress {
+        color: var(--accent);
+        height: 4px;
+      }
+
+      .reveal .slide-number {
+        font-family: var(--font-mono);
+        font-size: 14px;
+        color: var(--ink-muted);
+        background: transparent;
+        right: 28px;
+        bottom: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <!-- SLIDE 1: TITLE -->
+        <section class="dark-slide" data-background-color="#0F172A">
+          <h1>Intent-Driven Development</h1>
+          <p class="lead" style="margin-top: 22px">
+            How we turn business agreements into working software, with fewer
+            surprises and a permanent record of every decision.
+          </p>
+          <div class="title-meta">
+            <span>Workflow: Proposal to Tasks</span>
+            <span>Evidence: Agent Lender and m-proper</span>
+            <span>Press S for speaker notes</span>
+          </div>
+          <aside class="notes">
+            Delivery cue (Chris Voss): Use a slow, calm, downward-inflected
+            tone. Do not pitch the method yet. Start by showing you understand
+            the stakeholder's skepticism on Slide 2.
+          </aside>
+        </section>
+
+        <!-- SLIDE 2: ACCUSATION AUDIT -->
+        <section data-background-color="#FAFAF9">
+          <h2>Three honest concerns you probably have right now</h2>
+          <div class="quote-list">
+            <div class="quote-item fragment">
+              "You probably think this adds more paperwork before any real code
+              ships."
+            </div>
+            <div class="quote-item fragment">
+              "You may worry that a formal process will slow down urgent
+              business changes."
+            </div>
+            <div class="quote-item fragment">
+              "You might feel we already tried documentation before, and it went
+              stale in a month."
+            </div>
+          </div>
+          <p class="footnote fragment">
+            All three concerns are fair. Let us look at the cost we are trying
+            to avoid before we talk about the workflow.
+          </p>
+          <aside class="notes">
+            Negotiation technique: Accusation Audit (Voss #5). Name their
+            objections before they do. Pause 4 seconds after the third quote.
+            Wait for them to react, nod, or soften ("Well, I do worry about
+            speed, yes..."). Mirror whatever they say before advancing.
+          </aside>
+        </section>
+
+        <!-- SLIDE 3: TACTICAL EMPATHY / LABELING -->
+        <section data-background-color="#FAFAF9">
+          <h2>Where software projects lose time and trust</h2>
+          <div class="grid-3">
+            <div class="card card-accent">
+              <div class="tag">Ambiguous words</div>
+              <h3>Hidden assumptions</h3>
+              <p style="font-size: 18px; color: var(--ink-secondary)">
+                It sounds like rework happens when engineers guess what a
+                business word means and code the wrong rule.
+              </p>
+            </div>
+            <div class="card card-accent">
+              <div class="tag">Lost context</div>
+              <h3>Vanishing decisions</h3>
+              <p style="font-size: 18px; color: var(--ink-secondary)">
+                It seems like past trade-offs disappear in chat threads, so the
+                team re-argues the same question six months later.
+              </p>
+            </div>
+            <div class="card card-accent">
+              <div class="tag">Late surprises</div>
+              <h3>Expensive fixes</h3>
+              <p style="font-size: 18px; color: var(--ink-secondary)">
+                It looks like stakeholders only spot a missed requirement after
+                the feature is built and ready to launch.
+              </p>
+            </div>
+          </div>
+          <aside class="notes">
+            Negotiation technique: Labeling (Voss #3). Read each label calmly:
+            "It sounds like...", "It seems like...", "It looks like...". Stay
+            silent for 4 seconds after asking: "Which of these three costs your
+            team the most right now?" Let them talk.
+          </aside>
+        </section>
+
+        <!-- SLIDE 4: THE CORE SHIFT -->
+        <section data-background-color="#FAFAF9">
+          <h2>Agree on the words, rules, and decisions before writing code</h2>
+          <p class="lead">
+            Every meaningful change moves through five short gates stored inside
+            the code repository, right next to the software it describes.
+          </p>
+          <div class="pipeline">
+            <div class="stage active">
+              <div class="stage-num">01</div>
+              <div class="stage-title">Proposal</div>
+              <div class="stage-desc">
+                Short interview that clarifies why we are building this and
+                writes glossary terms as we talk.
+              </div>
+            </div>
+            <div class="stage">
+              <div class="stage-num">02</div>
+              <div class="stage-title">Specs</div>
+              <div class="stage-desc">
+                Plain-English Given / When / Then rules you can read and approve
+                before coding starts.
+              </div>
+            </div>
+            <div class="stage">
+              <div class="stage-num">03</div>
+              <div class="stage-title">Design</div>
+              <div class="stage-desc">
+                Technical plan that respects past commitments and lists risks up
+                front.
+              </div>
+            </div>
+            <div class="stage">
+              <div class="stage-num">04</div>
+              <div class="stage-title">ADRs</div>
+              <div class="stage-desc">
+                One-page records for hard-to-reverse choices. Never edited, only
+                superseded.
+              </div>
+            </div>
+            <div class="stage">
+              <div class="stage-num">05</div>
+              <div class="stage-title">Tasks</div>
+              <div class="stage-desc">
+                Small checklist items built test-first and verified against the
+                agreed specs.
+              </div>
+            </div>
+          </div>
+          <p class="footnote">
+            We only use all five gates for meaningful product or architecture
+            changes. Small bug fixes skip straight to code.
+          </p>
+          <aside class="notes">
+            Keep this concrete and brief. Emphasize the footnote: we do not run
+            five stages for a typo or a 10-line fix. That directly addresses the
+            speed concern from Slide 2.
+          </aside>
+        </section>
+
+        <!-- SLIDE 5: STEP 1 GRILL WITH DOCS -->
+        <section data-background-color="#FAFAF9">
+          <h2>Step 1: An interview that writes the docs while we talk</h2>
+          <div class="grid-2">
+            <div class="card">
+              <h3>How the conversation works</h3>
+              <ul class="clean-list" style="margin-top: 16px">
+                <li>
+                  We ask focused questions in short rounds, one layer at a time.
+                </li>
+                <li>
+                  Every question comes with a recommended answer, so you react
+                  instead of starting from a blank page.
+                </li>
+                <li>
+                  Vague terms get sharpened on the spot before anyone writes a
+                  line of code.
+                </li>
+              </ul>
+            </div>
+            <div class="card card-emerald">
+              <h3>What gets written immediately</h3>
+              <ul class="clean-list" style="margin-top: 16px">
+                <li>
+                  <strong>Business dictionary</strong> in
+                  <span class="mono">glossary/business.md</span> so everyone
+                  uses the same words.
+                </li>
+                <li>
+                  <strong>Technical dictionary</strong> in
+                  <span class="mono">glossary/technical.md</span> for platform
+                  and protocol terms.
+                </li>
+                <li>
+                  <strong>Decision records</strong> in
+                  <span class="mono">adr/</span> for choices that are expensive
+                  to undo later.
+                </li>
+              </ul>
+            </div>
+          </div>
+          <aside class="notes">
+            Point out that stakeholders never have to write specs themselves.
+            They just answer structured questions with recommended options. The
+            documentation happens during the conversation, not as a separate
+            chore afterward.
+          </aside>
+        </section>
+
+        <!-- SLIDE 6: IMMUTABLE DECISIONS & EXECUTABLE SPECS -->
+        <section data-background-color="#FAFAF9">
+          <h2>Two safeguards that stop documentation from going stale</h2>
+          <div class="grid-2">
+            <div class="card card-accent">
+              <div class="tag">Safeguard 1 · ADRs</div>
+              <h3>Accepted decisions are permanent</h3>
+              <p
+                style="
+                  font-size: 19px;
+                  color: var(--ink-secondary);
+                  margin-bottom: 18px;
+                "
+              >
+                We never silently edit an old Architectural Decision Record.
+                When business needs change, we write a new ADR that supersedes
+                the old one.
+              </p>
+              <ul class="clean-list">
+                <li>New engineers can trace why the system looks this way.</li>
+                <li>
+                  Every rule that must survive a pivot is restated explicitly.
+                </li>
+              </ul>
+            </div>
+            <div class="card card-emerald">
+              <div class="tag tag-emerald">Safeguard 2 · Spec as Source</div>
+              <h3>Specs run as automated tests</h3>
+              <p
+                style="
+                  font-size: 19px;
+                  color: var(--ink-secondary);
+                  margin-bottom: 18px;
+                "
+              >
+                Behaviour scenarios written in plain English can be extracted
+                and executed directly by the test runner.
+              </p>
+              <ul class="clean-list">
+                <li>
+                  If the software drifts from the written rule, the test suite
+                  fails.
+                </li>
+                <li>
+                  Documentation stays accurate because the build depends on it.
+                </li>
+              </ul>
+            </div>
+          </div>
+          <aside class="notes">
+            This directly answers Objection #3 ("documentation goes stale in a
+            month"). Specs are not wiki pages sitting in Notion. They live in
+            Git and can run as tests.
+          </aside>
+        </section>
+
+        <!-- SLIDE 7: PROOF DASHBOARD -->
+        <section class="dark-slide" data-background-color="#0F172A">
+          <h2>Tested on two working applications, not just theory</h2>
+          <div class="grid-2">
+            <div class="card">
+              <h3 style="font-size: 28px; margin-bottom: 8px">
+                Agent Lender (Desktop Lending App)
+              </h3>
+              <p style="font-size: 16px; color: var(--ink-light-muted)">
+                Tauri + React + Rust + SQLite. Offline-first lending operations
+                with role permissions, contracts, and encrypted backups.
+              </p>
+              <div class="metric-grid">
+                <div class="metric-box">
+                  <div class="metric-val">19</div>
+                  <div class="metric-label">Shipped changes</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-val">544</div>
+                  <div class="metric-label">Spec scenarios</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-val">26</div>
+                  <div class="metric-label">ADRs</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-val">39</div>
+                  <div class="metric-label">Business terms</div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <h3 style="font-size: 28px; margin-bottom: 8px">
+                m-proper (Landlord Ledger Web App)
+              </h3>
+              <p style="font-size: 16px; color: var(--ink-light-muted)">
+                TanStack Start + Drizzle + Supabase Postgres. Multi-property
+                income, reminders, lessees, and generated rental contracts.
+              </p>
+              <div class="metric-grid">
+                <div class="metric-box">
+                  <div class="metric-val">15</div>
+                  <div class="metric-label">Shipped changes</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-val">219</div>
+                  <div class="metric-label">Executable tests</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-val">18</div>
+                  <div class="metric-label">ADRs</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-val">84</div>
+                  <div class="metric-label">Glossary terms</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="footnote">
+            Counts verified directly from the Agent Lender (171 commits) and
+            m-proper (133 commits) repositories.
+          </p>
+          <aside class="notes">
+            Pause on the numbers. Let the stakeholder absorb that this is battle
+            tested across 34 completed feature changes, 763 written scenarios,
+            44 ADRs, and 123 defined terms.
+          </aside>
+        </section>
+
+        <!-- SLIDE 8: CASE STUDY 1 - AGENT LENDER -->
+        <section data-background-color="#FAFAF9">
+          <h2>Agent Lender: Precise language prevented financial bugs</h2>
+          <div class="grid-2">
+            <div class="card">
+              <div class="tag">Business Glossary</div>
+              <h3>Three terms that could have broken the ledger</h3>
+              <ul class="clean-list" style="margin-top: 14px">
+                <li>
+                  <strong>Pending payment:</strong> An unpaid installment with a
+                  remaining balance, not a pending loan application.
+                </li>
+                <li>
+                  <strong>Funds release confirmation:</strong> Proof money left
+                  the lender. Approval alone does not make a loan collectible.
+                </li>
+                <li>
+                  <strong>Payment reconciliation:</strong> Staff confirmation
+                  that historical receipts were checked before auditing.
+                </li>
+              </ul>
+            </div>
+            <div class="card card-accent">
+              <div class="tag">Clean Decision Change</div>
+              <h3>ADR-0028 superseded ADR-0026</h3>
+              <ul class="clean-list" style="margin-top: 14px">
+                <li>
+                  The first plan used SSH tunnels for shared database access
+                  (<span class="mono">ADR-0026</span>).
+                </li>
+                <li>
+                  When the operator asked for simpler private-LAN HTTPS,
+                  <span class="mono">ADR-0028</span> replaced the transport.
+                </li>
+                <li>
+                  Offline local mode, per-client sessions, and one-time host
+                  setup security stayed explicitly protected.
+                </li>
+              </ul>
+            </div>
+          </div>
+          <aside class="notes">
+            Concrete example for a business stakeholder: in lending, confusing
+            "approved" with "funds released" breaks collections. Writing it in
+            glossary/business.md during the interview prevented that bug before
+            code existed.
+          </aside>
+        </section>
+
+        <!-- SLIDE 9: CASE STUDY 2 - M-PROPER -->
+        <section data-background-color="#FAFAF9">
+          <h2>m-proper: Executable specs protected a major pivot</h2>
+          <div class="grid-2">
+            <div class="card card-emerald">
+              <div class="tag tag-emerald">Spec as Source</div>
+              <h3>219 business scenarios run as Cucumber tests</h3>
+              <ul class="clean-list" style="margin-top: 14px">
+                <li>
+                  Every rule for properties, reminders, lessees, and rental
+                  contracts lives in <span class="mono">openspec/specs/</span>.
+                </li>
+                <li>
+                  An extractor turns those Markdown specs directly into the
+                  acceptance suite in <span class="mono">acceptance-tests/</span>.
+                </li>
+                <li>
+                  Domain terms like <strong>Current lessee</strong> (derived
+                  from lease dates, never a stored flag) stay consistent across
+                  UI and API.
+                </li>
+              </ul>
+            </div>
+            <div class="card card-accent">
+              <div class="tag">Clean Pivot</div>
+              <h3>ADR-0010 replaced the Rust API with TanStack routes</h3>
+              <ul class="clean-list" style="margin-top: 14px">
+                <li>
+                  Running two stacks for two routes added CORS, extra deploys,
+                  and a generated client (<span class="mono">ADR-0007</span>).
+                </li>
+                <li>
+                  <span class="mono">ADR-0010</span> moved API routes into one
+                  deployable app with cookie sessions and CSRF checks.
+                </li>
+                <li>
+                  All security rules and the HTTP acceptance suite survived
+                  intact.
+                </li>
+              </ul>
+            </div>
+          </div>
+          <aside class="notes">
+            Highlight the business value of ADR-0010: the team cut operational
+            complexity in half (from two deployable services to one) without
+            losing a single security guarantee or breaking existing acceptance
+            tests.
+          </aside>
+        </section>
+
+        <!-- SLIDE 10: CALIBRATED QUESTIONS FOR STAKEHOLDERS -->
+        <section data-background-color="#FAFAF9">
+          <h2>Four questions we will use on every change</h2>
+          <p class="lead">
+            Instead of arguing over estimates or scope, we align on constraints
+            together before writing code.
+          </p>
+          <div class="grid-2" style="margin-top: 24px">
+            <div class="card">
+              <div class="tag">Trade-offs</div>
+              <p style="font-size: 22px; font-weight: 600">
+                "What happens to the target release date if we add this rule
+                mid-build?"
+              </p>
+            </div>
+            <div class="card">
+              <div class="tag">Existing data</div>
+              <p style="font-size: 22px; font-weight: 600">
+                "How should we handle existing customer records when this policy
+                changes?"
+              </p>
+            </div>
+            <div class="card">
+              <div class="tag">Risk check</div>
+              <p style="font-size: 22px; font-weight: 600">
+                "What would make this feature fail in your team's daily work?"
+              </p>
+            </div>
+            <div class="card">
+              <div class="tag">Hidden context</div>
+              <p style="font-size: 22px; font-weight: 600">
+                "What am I missing about how this process actually runs today?"
+              </p>
+            </div>
+          </div>
+          <aside class="notes">
+            Negotiation technique: Calibrated Questions (Voss #4) + Black Swan
+            hunting (Voss #8). Notice there are zero "Why?" questions. "What"
+            and "How" invite the stakeholder to solve constraints with us rather
+            than feel interrogated. Ask Question 4 live in the room if time
+            allows!
+          </aside>
+        </section>
+
+        <!-- SLIDE 11: EARNING "THAT'S RIGHT" & LOW-RISK PILOT -->
+        <section class="dark-slide" data-background-color="#0F172A">
+          <h2>A low-risk way to test this together</h2>
+          <div class="grid-2" style="margin-top: 16px">
+            <div class="card">
+              <h3>What you get</h3>
+              <ul class="clean-list" style="margin-top: 14px">
+                <li>
+                  Plain-English rules you can sign off on before coding starts.
+                </li>
+                <li>
+                  A shared business dictionary that stops miscommunication.
+                </li>
+                <li>
+                  A clear history of every major decision and why it changed.
+                </li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>What we ask from you</h3>
+              <ul class="clean-list" style="margin-top: 14px">
+                <li>
+                  20 minutes of focused Q&amp;A when a meaningful feature
+                  starts.
+                </li>
+                <li>
+                  Sign-off on the plain-English scenarios before implementation.
+                </li>
+                <li>
+                  Honest feedback after one cycle on what felt useful or slow.
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="quote-item" style="margin-top: 28px">
+            "Would it be unreasonable to pilot this on one upcoming feature and
+            judge it strictly by the result?"
+          </div>
+          <aside class="notes">
+            Negotiation technique: Earn "That's right" (Voss #6) + No-oriented
+            question (Voss #8 in techniques.md). First summarize their goals in
+            their own words until they say "That's right." Then ask the
+            no-oriented closing question: "Would it be unreasonable to pilot
+            this on one upcoming feature?" People feel safe saying "No, that's
+            not unreasonable." Follow up with "How should we pick the best first
+            feature?" (implementation commitment).
+          </aside>
+        </section>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4/plugin/notes/notes.js"></script>
+    <script>
+      Reveal.initialize({
+        width: 1280,
+        height: 720,
+        margin: 0.04,
+        hash: true,
+        controls: true,
+        progress: true,
+        slideNumber: 'c/t',
+        center: false,
+        transition: 'fade',
+        transitionSpeed: 'default',
+        plugins: [RevealNotes],
+      });
+    </script>
+  </body>
+</html>
